@@ -1,0 +1,5 @@
+input,expected
+"{""n"":400,""role"":""operator""}",true
+"{""n"":750,""role"":""supervisor""}",true
+"{""n"":1200,""role"":""supervisor""}",false
+"{""n"":100,""role"":""viewer""}",false

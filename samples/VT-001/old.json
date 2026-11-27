@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "t": {
+      "type": "rational",
+      "min": "0",
+      "max": "10",
+      "unit": "Celsius"
+    }
+  },
+  "expression": [
+    "all",
+    [
+      "ge",
+      "t",
+      "2"
+    ],
+    [
+      "le",
+      "t",
+      "8"
+    ]
+  ],
+  "depends_on": []
+}

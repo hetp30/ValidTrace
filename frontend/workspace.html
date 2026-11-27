@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Change review · ValidTrace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#173447;font:16px/1.5 system-ui}header{background:#102333;color:white;padding:1rem 5vw;display:flex;gap:2rem}header a{color:white}main{max-width:76rem;padding:1rem 4vw 4rem;margin:auto}section,article{background:white;border:1px solid #cbd5db;border-radius:6px;padding:1rem;margin:1rem 0}h2{font-size:1.2rem}label{display:inline-grid;margin:.3rem;gap:.2rem}button,select,input{font:inherit;padding:.45rem}button{background:#09675f;color:white;border:0;border-radius:4px;margin:.25rem;cursor:pointer}nav,header{flex-wrap:wrap}article,.pair>*{min-width:0}select{max-width:100%}button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}summary{cursor:pointer}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.old{border-left:4px solid #ae5050}.new{border-left:4px solid #207456}:focus-visible{outline:3px solid #d88316}#notice{min-height:1.5rem}@media(max-width:700px){.pair{grid-template-columns:1fr}label{display:grid}header{flex-wrap:wrap}input{max-width:100%}}
+table{border-collapse:collapse;width:100%;font-size:.92rem}caption{text-align:left;font-weight:bold;padding:.5rem 0}th,td{border-bottom:1px solid #d5dce0;text-align:left;padding:.45rem;overflow-wrap:anywhere}th{background:#f6f8fa}details{margin:.6rem 0}a{overflow-wrap:anywhere}select,input{min-width:0}label{max-width:100%}@media(max-width:420px){th,td{padding:.35rem .18rem;font-size:.8rem}th{overflow-wrap:normal}section,article{padding:.75rem}}</style><header><strong>ValidTrace</strong><a href="/">Projects</a><a href="#compare">Compare revisions</a><a href="#reports">Findings</a></header><main><h1>Change review workspace</h1><p id="notice" role="status">Loading workspace…</p>
+<section><h2>Requirements repository</h2><label>Synthetic sample<select id="sample"><option>VT-001</option><option>VT-002</option><option>VT-003</option></select></label><button id="load">Import sample for review</button>
+<form id="upload"><label>Requirement ID<input id="req" required maxlength="64"></label><label>Source document<input id="file" type="file" accept=".json,.csv,.txt" required></label><button>Import revision</button></form><p>JSON requires fields, expression and depends_on. CSV requires input and expected. Text is preserved for manual modeling. Maximum 32 KiB per file.</p><label><input type="checkbox" id="synthetic">Record approvals and findings reviews as synthetic test actions</label><div id="history"></div><details><summary>Review inferred dependencies</summary><label>Upstream source<select id="up"></select></label><label>Potentially affected source<select id="down"></select></label><button id="propose">Propose relationship</button><div id="links"></div></details></section>
+<section id="compare"><h2>Compare revisions</h2><div class="pair"><article class="old"><label>Original revision<select id="old"></select></label><pre id="left"></pre></article><article class="new"><label>Revised requirement<select id="new"></select></label><pre id="right"></pre></article></div>
+<label>Test suite<select id="suite"></select></label><label>Verification backend<select id="backend"><option value="symbolic">Exact rational threshold partitions</option><option value="finite">Bounded exhaustive enumeration</option><option value="z3" disabled>Z3 · unavailable</option></select></label><button id="run">Assess change</button><p>Exact partitions cover supported rational thresholds. Enumeration covers finite domains.</p></section>
+<section id="reports"><h2>Findings and reports</h2><div id="findings"></div></section></main>
+<script>
+const el=id=>document.getElementById(id), project=new URLSearchParams(location.search).get('project');
+let docs=[];
+const objectUrls=[];
+function downloadUrl(blob){const url=URL.createObjectURL(blob);objectUrls.push(url);return url;}
+function table(caption,headers,rows){
+ const grid=node('table','');grid.append(node('caption',caption));
+ const head=grid.createTHead().insertRow();for(const h of headers){const th=node('th',h);th.scope='col';head.append(th);}
+ const body=grid.createTBody();for(const values of rows){const tr=body.insertRow();for(const v of values)tr.insertCell().textContent=v;}
+ return grid;
+}
+async function api(action,data={}){const r=await fetch('/api/workspace/'+encodeURIComponent(project),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data,actor:el('synthetic').checked?'synthetic automation':'local reviewer'})});const body=await r.json();if(!r.ok)throw Error(body.error||'Request failed');return body;}
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
+function detail(title,body){const d=node('details','');d.append(node('summary',title),node('pre',body));return d;}
+function button(text,fn){const b=node('button',text);b.onclick=()=>act(fn);return b;}
+async function act(fn){try{el('notice').textContent='Working…';await fn();await refresh();}catch(e){el('notice').textContent=e.message;}}
+function preview(){for(const [sel,id] of [['old','left'],['new','right']]){const d=docs.find(d=>d.id===el(sel).value);el(id).textContent=d?d.content:'No approved revision';}
+el('run').disabled=!el('new').value||!el('old').value||!el('suite').value||el('old').value===el('new').value;}
+async function refresh(){const state=await api('list');for(const url of objectUrls.splice(0))URL.revokeObjectURL(url);docs=state.documents;const history=el('history');history.replaceChildren();
+for(const d of docs){const title=d.requirement+' · '+d.filename+' · '+(d.approved?'Approved':'Pending review');
+const card=detail(title,d.anchor+' · SHA-256 '+d.digest+'\n'+d.content);const download=node('a','Download source template');download.href=downloadUrl(new Blob([d.content]));download.download=d.filename;card.append(download);if(!d.approved&&d.format!=='txt')card.append(button('Approve this source',()=>api('approve',{document:d.id,digest:d.digest})));history.append(card);}
+if(!docs.length)history.append(node('p','Import a sample or source document to begin.'));
+for(const id of ['old','new','suite','up','down']){const select=el(id), prior=select.value;select.replaceChildren();
+for(const d of docs.filter(x=>x.approved&&x.format===(id==='suite'?'csv':'json'))){select.add(new Option(d.requirement+' · '+d.filename+' · '+d.id.slice(0,8),d.id));}
+if([...select.options].some(o=>o.value===prior))select.value=prior;else if(id==='new')select.selectedIndex=select.length-1;}
+el('links').replaceChildren();for(const l of state.links){const line=node('p',l.source.slice(0,8)+' → '+l.target.slice(0,8)+' · '+l.status);if(l.status==='pending'){for(const status of ['confirmed','rejected'])line.append(button('Mark '+status,()=>api('review_link',{link:l.id,status})));}el('links').append(line);}
+preview();const box=el('findings');box.replaceChildren();for(const r of state.reports.reverse()){const card=node('article','');card.append(node('h3',r.requirement+' · '+r.result.status),node('p',r.result.backend+' · '+r.result.checked+' inputs examined · '+(r.stale?'Stale source snapshot':'Current source snapshot')+' · '+r.review),
+detail('Counterexample and existing test outcomes',JSON.stringify(r.result,null,2)),detail('Potential impact and source references',JSON.stringify({impact:r.potential_impact,links:r.link_provenance,sources:r.sources},null,2)),detail('Mutation adequacy and proposed tests',JSON.stringify(r.adequacy,null,2)));
+if(r.result.witness)card.prepend(node('p','Verified input '+JSON.stringify(r.result.witness.input)+' · Original '+r.result.witness.old+' → revised '+r.result.witness.new));
+if(r.adequacy)card.append(node('p','Modeled faults detected: '+r.adequacy.score_numerator+' / '+r.adequacy.score_denominator+' · Additional tests: '+r.adequacy.selections.length));
+card.append(detail('Revision changes and dependency paths',JSON.stringify({change:r.change,paths:r.dependency_paths,history:r.review_history},null,2)));
+card.append(table('Existing test outcomes',['Input','Original','Revised','Expected'],r.result.tests.map(t=>[JSON.stringify(t.input),t.old,t.new,t.expected])));
+if(r.adequacy?.selections.length)card.append(table('Recommended additional tests',['Input','Expected','Newly detected faults'],r.adequacy.selections.map(t=>[JSON.stringify(t.input),t.expected,t.kills.join(', ')])));
+const paths=r.dependency_paths||[];
+card.append(node('h4','Dependency impact'),node('p',paths.length?paths.map(p=>p.map(e=>e.source+' → '+e.target+' ('+e.origin+')').join(' / ')).join('; '):'No downstream path in the reviewed relationships.'));
+if(!r.stale)for(const decision of ['accepted','rejected'])card.append(button('Mark '+decision,()=>api('review',{report:r.id,decision})));
+const url=downloadUrl(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=node('a','Download assessment JSON');a.href=url;a.download=r.id+'.json';card.append(a);box.append(card);}
+if(!state.reports.length)box.append(node('p','No assessments recorded.'));
+el('notice').textContent='Workspace loaded.';}
+el('propose').onclick=()=>act(()=>api('propose_link',{source:el('up').value,target:el('down').value}));
+el('load').onclick=()=>act(()=>api('sample',{requirement:el('sample').value}));
+el('upload').onsubmit=e=>{e.preventDefault();act(async()=>{const f=el('file').files[0];if(f.size>32768)throw Error('Document exceeds 32 KiB');return api('import',{filename:f.name,content:await f.text(),requirement:el('req').value});});};
+for(const key of ['old','new','suite'])el(key).onchange=preview;
+el('run').onclick=()=>act(()=>api('compare',{old:el('old').value,new:el('new').value,tests:el('suite').value,backend:el('backend').value}));
+refresh().catch(e=>el('notice').textContent=e.message);
+</script></html>

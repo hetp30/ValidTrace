@@ -1,0 +1,17 @@
+{
+  "cases": 32,
+  "fp": 0,
+  "fn": 0,
+  "valid_witnesses": 24,
+  "differences": 24,
+  "equivalent": 8,
+  "existing_discriminates": 8,
+  "holdout_before": 0,
+  "holdout_after": 24,
+  "additional": 56,
+  "detected_before": 32,
+  "detected_after": 96,
+  "denominator": 96,
+  "dataset_sha256": "57999f83d6f619f1205341c963ca22cc95bd34797deee67925fac51515e5110b",
+  "elapsed_seconds": 0.0295
+}

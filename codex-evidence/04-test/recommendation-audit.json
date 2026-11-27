@@ -1,0 +1,1191 @@
+{
+  "cases": [
+    {
+      "case": {
+        "k": 1,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "1"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "3/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "1"
+        },
+        {
+          "x": "3/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 1,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "1"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "3/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "1"
+        },
+        {
+          "x": "3/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 1,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "1"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "3/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "1"
+        },
+        {
+          "x": "3/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 1,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "2"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 2,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "2"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "5/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "2"
+        },
+        {
+          "x": "5/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 2,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "2"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "5/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "2"
+        },
+        {
+          "x": "5/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 2,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "2"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "5/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "2"
+        },
+        {
+          "x": "5/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 2,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "3"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "3"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 3,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "3"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "7/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "3"
+        },
+        {
+          "x": "7/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 3,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "3"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "7/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "3"
+        },
+        {
+          "x": "7/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 3,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "3"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "7/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "3"
+        },
+        {
+          "x": "7/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 3,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "4"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "4"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 4,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "4"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "9/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "4"
+        },
+        {
+          "x": "9/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 4,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "4"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "9/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "4"
+        },
+        {
+          "x": "9/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 4,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "4"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "9/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "4"
+        },
+        {
+          "x": "9/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 4,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "5"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "5"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 5,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "5"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "11/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "5"
+        },
+        {
+          "x": "11/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 5,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "5"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "11/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "5"
+        },
+        {
+          "x": "11/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 5,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "5"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "11/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "5"
+        },
+        {
+          "x": "11/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 5,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "6"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "6"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 6,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "6"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "13/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "6"
+        },
+        {
+          "x": "13/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 6,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "6"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "13/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "6"
+        },
+        {
+          "x": "13/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 6,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "6"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "13/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "6"
+        },
+        {
+          "x": "13/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 6,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "7"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "7"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 7,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "7"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "15/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "7"
+        },
+        {
+          "x": "15/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 7,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "7"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "15/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "7"
+        },
+        {
+          "x": "15/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 7,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "7"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "15/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "7"
+        },
+        {
+          "x": "15/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 7,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "8"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "8"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 8,
+        "old": "lt",
+        "new": "le",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "8"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "17/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "8"
+        },
+        {
+          "x": "17/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 8,
+        "old": "lt",
+        "new": "gt",
+        "delta": 0,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "8"
+          },
+          "expected": false,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "17/2"
+          },
+          "expected": true,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "8"
+        },
+        {
+          "x": "17/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 8,
+        "old": "le",
+        "new": "le",
+        "delta": 0,
+        "changed": false
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "8"
+          },
+          "expected": true,
+          "kills": [
+            "M2"
+          ],
+          "source": "symbolic"
+        },
+        {
+          "input": {
+            "x": "17/2"
+          },
+          "expected": false,
+          "kills": [
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 2,
+      "exact_example": [
+        {
+          "x": "8"
+        },
+        {
+          "x": "17/2"
+        }
+      ]
+    },
+    {
+      "case": {
+        "k": 8,
+        "old": "lt",
+        "new": "lt",
+        "delta": 1,
+        "changed": true
+      },
+      "selected": [
+        {
+          "input": {
+            "x": "9"
+          },
+          "expected": false,
+          "kills": [
+            "M2",
+            "M3"
+          ],
+          "source": "symbolic"
+        }
+      ],
+      "minimum": 1,
+      "exact_example": [
+        {
+          "x": "9"
+        }
+      ]
+    }
+  ],
+  "selected": 56,
+  "minimum": 56,
+  "seconds": 0.025246100034564734
+}

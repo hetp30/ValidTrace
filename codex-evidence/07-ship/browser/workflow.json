@@ -1,0 +1,43 @@
+{
+  "url": "http://127.0.0.1:8767/workspace?project=6ab5055c-e123-42b1-b525-356a970fcb01",
+  "restarted": true,
+  "stale": true,
+  "report": "f978bc78-d061-4284-8381-7368c568b99a",
+  "download": "f978bc78-d061-4284-8381-7368c568b99a.json",
+  "actor": "synthetic automation",
+  "viewports": [
+    {
+      "width": 1440,
+      "client": 1425,
+      "content": 1425,
+      "labels": true
+    },
+    {
+      "width": 1024,
+      "client": 1009,
+      "content": 1009,
+      "labels": true
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "content": 753,
+      "labels": true
+    },
+    {
+      "width": 390,
+      "client": 375,
+      "content": 375,
+      "labels": true
+    }
+  ],
+  "keyboard": "Compare revisions",
+  "backend": "symbolic",
+  "witness": {
+    "input": {
+      "t": "7"
+    },
+    "old": true,
+    "new": false
+  }
+}

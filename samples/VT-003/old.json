@@ -1,0 +1,32 @@
+{
+  "fields": {
+    "n": {
+      "type": "int",
+      "min": 0,
+      "max": 2000,
+      "unit": "credits"
+    },
+    "role": {
+      "type": "enum",
+      "values": [
+        "operator",
+        "supervisor",
+        "viewer"
+      ]
+    }
+  },
+  "expression": [
+    "all",
+    [
+      "le",
+      "n",
+      1000
+    ],
+    [
+      "ne",
+      "role",
+      "viewer"
+    ]
+  ],
+  "depends_on": []
+}

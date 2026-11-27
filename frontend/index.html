@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects · ValidTrace</title>
+<style>
+:root{--navy:#102333;--canvas:#f6f8fa;--teal:#09675f;--ink:#203646}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;color:var(--ink);background:var(--canvas)}nav{background:var(--navy);color:white;padding:1rem 6vw;display:flex;gap:2rem}nav a{color:white}main{margin:3rem auto;max-width:52rem;padding:0 1rem}section{background:white;padding:1.5rem;border:1px solid #cbd6dc;border-radius:.5rem;margin:1rem 0}input,button{font:inherit;padding:.5rem}button{background:var(--teal);color:white;border:0;border-radius:.3rem;cursor:pointer}label{display:block}input{max-width:100%}:focus-visible{outline:3px solid #cb711e;outline-offset:2px}li{padding:.4rem}h1,h2{line-height:1.2} @media(max-width:32rem){form button,input{width:100%;margin-top:.5rem}}
+</style><nav aria-label="Workspace"><strong>ValidTrace</strong><a href="#projects">Projects</a><a href="#assurance">Test assurance</a></nav><main>
+<h1>Requirement change review</h1><p>Compare approved revisions, see which tests detect the change, and export the evidence for review.</p><section id="projects"><h2>Projects</h2><form><label for="name">Project name</label><input id="name" required maxlength="100" autocomplete="off"> <button>Create project</button></form><p id="status" role="status">Loading projects…</p><ul id="list"></ul><button type="button" id="reload">Refresh projects</button></section>
+<section id="assurance"><h2>Test assurance</h2><p id="engine" role="status">Checking service…</p></section></main>
+<script>
+const el=id=>document.getElementById(id);
+async function refresh(){
+  try {
+    const response=await fetch('/api/projects'); if(!response.ok) throw Error();
+    const projects=await response.json();
+    el('list').replaceChildren(...projects.map(p=>{const li=document.createElement('li');const link=document.createElement('a');link.href='/workspace?project='+encodeURIComponent(p.id);link.textContent=p.name;li.append(link);return li;}));
+    el('status').textContent=projects.length ? projects.length+' project(s)' : 'Create your first local project.';
+  } catch {el('status').textContent='Projects could not be loaded. Refresh to retry.';}
+}
+document.querySelector('form').onsubmit=async event=>{
+  event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+  try{const response=await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:el('name').value})});
+    if(!response.ok){el('status').textContent=(await response.json()).error;return;}
+    el('name').value='';await refresh();
+  }catch{el('status').textContent='Could not save project. Refresh to check its status.';}finally{button.disabled=false;}
+};
+el('reload').onclick=refresh;refresh();
+fetch('/api/health').then(r=>{if(!r.ok)throw Error();return r.json()}).then(h=>el('engine').textContent='Available verification methods: '+h.backends.join(', ')+'. Native Z3: '+h.native_z3+'.').catch(()=>el('engine').textContent='Service unavailable.');
+</script></html>

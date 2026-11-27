@@ -1,0 +1,237 @@
+{
+  "domain": [
+    "0",
+    "10"
+  ],
+  "cases": [
+    {
+      "k": 1,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 1,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 1,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 1,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 2,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 2,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 2,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 2,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 3,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 3,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 3,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 3,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 4,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 4,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 4,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 4,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 5,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 5,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 5,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 5,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 6,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 6,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 6,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 6,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 7,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 7,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 7,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 7,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    },
+    {
+      "k": 8,
+      "old": "lt",
+      "new": "le",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 8,
+      "old": "lt",
+      "new": "gt",
+      "delta": 0,
+      "changed": true
+    },
+    {
+      "k": 8,
+      "old": "le",
+      "new": "le",
+      "delta": 0,
+      "changed": false
+    },
+    {
+      "k": 8,
+      "old": "lt",
+      "new": "lt",
+      "delta": 1,
+      "changed": true
+    }
+  ],
+  "existing": [
+    "0",
+    "10"
+  ],
+  "holdout": "reject the interior point k while otherwise matching revised behavior if accepted, or accept k if rejected (toggle k)"
+}

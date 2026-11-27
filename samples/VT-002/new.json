@@ -1,0 +1,35 @@
+{
+  "fields": {
+    "m": {
+      "type": "rational",
+      "min": "0",
+      "max": "100",
+      "unit": "fixture units"
+    },
+    "c": {
+      "type": "bool"
+    },
+    "a": {
+      "type": "bool"
+    }
+  },
+  "expression": [
+    "all",
+    [
+      "ge",
+      "m",
+      "95"
+    ],
+    [
+      "eq",
+      "c",
+      true
+    ],
+    [
+      "eq",
+      "a",
+      true
+    ]
+  ],
+  "depends_on": []
+}

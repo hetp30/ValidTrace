@@ -1,0 +1,1672 @@
+[
+  {
+    "project": "87175579-be7e-4715-b7f0-d4273f3ef840",
+    "domain": {
+      "t": {
+        "type": "rational",
+        "min": "0",
+        "max": "10",
+        "unit": "Celsius"
+      }
+    },
+    "report": {
+      "requirement": "VT-001",
+      "sources": [
+        {
+          "id": "363ce17d-00c1-4f19-9917-4150a52bf562",
+          "digest": "0acd2fe050b5a4c5e8ddb2fec9b53e8017758ef73f49036022cc9691a6ea699a",
+          "filename": "old.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+          "digest": "49de1d76c6aba9017feae9b6f5185b35203dd409a52e191ad57e4609cea61995",
+          "filename": "new.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "9ed04558-2168-41e3-b324-d4e46d3e36e2",
+          "digest": "a4037591509c8aaf3c012baee8e651235887f0e4a3da837c1e17a057314c02c9",
+          "filename": "tests.csv",
+          "anchor": "CSV data rows from line 2"
+        }
+      ],
+      "snapshot": [
+        "363ce17d-00c1-4f19-9917-4150a52bf562",
+        "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+        "9ed04558-2168-41e3-b324-d4e46d3e36e2",
+        "abdd3188-7e7b-44b5-b7ed-b477870bc4e4",
+        "c7e49cb0-97b0-4d98-a085-3bbe346106e4",
+        "26858aff-9a0a-4afd-811a-7d5fb5306bf3"
+      ],
+      "snapshot_version": 2,
+      "result": {
+        "backend": "symbolic",
+        "tests": [
+          {
+            "input": {
+              "t": "2"
+            },
+            "old": true,
+            "new": true,
+            "expected": true,
+            "matches": true
+          },
+          {
+            "input": {
+              "t": "5"
+            },
+            "old": true,
+            "new": true,
+            "expected": true,
+            "matches": true
+          },
+          {
+            "input": {
+              "t": "9"
+            },
+            "old": false,
+            "new": false,
+            "expected": false,
+            "matches": true
+          }
+        ],
+        "checked": 6,
+        "limit": 8192,
+        "witness": {
+          "input": {
+            "t": "7"
+          },
+          "old": true,
+          "new": false
+        },
+        "status": "verified_difference"
+      },
+      "adequacy": {
+        "candidate_count": 3,
+        "mutants": [
+          {
+            "witness": null,
+            "id": "M1",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "replace AND with OR",
+            "expression": [
+              "any",
+              [
+                "ge",
+                "t",
+                "2"
+              ],
+              [
+                "le",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "t": "0"
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M2",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "all",
+              [
+                "le",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": null,
+            "id": "M3",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "t",
+                "2"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M4",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "invert comparison",
+            "expression": [
+              "all",
+              [
+                "lt",
+                "t",
+                "2"
+              ],
+              [
+                "le",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M5",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "change inclusive boundary",
+            "expression": [
+              "all",
+              [
+                "gt",
+                "t",
+                "2"
+              ],
+              [
+                "le",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M6",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "increase threshold by one unit",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "t",
+                "3"
+              ],
+              [
+                "le",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M7",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "invert comparison",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "t",
+                "2"
+              ],
+              [
+                "gt",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "t": "6"
+              },
+              "old": true,
+              "new": false
+            },
+            "id": "M8",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "change inclusive boundary",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "t",
+                "2"
+              ],
+              [
+                "lt",
+                "t",
+                "6"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": {
+              "input": {
+                "t": "13/2"
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M9",
+            "revision": "0814dc3c-6575-455d-9fec-86dc4f3d0500",
+            "operator": "increase threshold by one unit",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "t",
+                "2"
+              ],
+              [
+                "le",
+                "t",
+                "7"
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          }
+        ],
+        "counts": {
+          "detected": 6,
+          "undetected": 3,
+          "equivalent": 0,
+          "unsupported": 0,
+          "unresolved": 0
+        },
+        "scope_truncated": false,
+        "score_denominator": 9,
+        "score_numerator": 6,
+        "score": 0.6666666666666666,
+        "selections": [
+          {
+            "input": {
+              "t": "0"
+            },
+            "expected": false,
+            "kills": [
+              "M2"
+            ],
+            "source": "symbolic"
+          },
+          {
+            "input": {
+              "t": "6"
+            },
+            "expected": true,
+            "kills": [
+              "M8"
+            ],
+            "source": "symbolic"
+          },
+          {
+            "input": {
+              "t": "13/2"
+            },
+            "expected": false,
+            "kills": [
+              "M9"
+            ],
+            "source": "symbolic"
+          }
+        ]
+      },
+      "potential_impact": [],
+      "dependency_paths": [],
+      "change": {
+        "fields_modified": false,
+        "expression_modified": true,
+        "dependencies_added": [],
+        "dependencies_removed": []
+      },
+      "link_provenance": "Potential impact lists explicit dependencies. Paths also include confirmed inferences between current approved sources.",
+      "engine_version": "portable-2",
+      "id": "463d520d-349f-4b05-aa11-bf21883b6cf2",
+      "stale": false,
+      "review_history": [
+        {
+          "report": "463d520d-349f-4b05-aa11-bf21883b6cf2",
+          "decision": "accepted",
+          "actor": "synthetic automation",
+          "id": "18491f13-baa7-4ded-98ec-14ee41034e49"
+        }
+      ],
+      "review": "accepted"
+    },
+    "independently_checked": true,
+    "approval_context": "Synthetic test actions",
+    "assessment_seconds": 0.021291000011842698
+  },
+  {
+    "project": "0121fc87-14b0-4778-ab53-e78fee3bf422",
+    "domain": {
+      "m": {
+        "type": "rational",
+        "min": "0",
+        "max": "100",
+        "unit": "fixture units"
+      },
+      "c": {
+        "type": "bool"
+      },
+      "a": {
+        "type": "bool"
+      }
+    },
+    "report": {
+      "requirement": "VT-002",
+      "sources": [
+        {
+          "id": "8c0d5d53-7ddd-4d9a-ab82-bc84a083b405",
+          "digest": "2ff4d394a136facaa030c9f03ac47df2954e66e903f63dc54f7a3260bb50e4a4",
+          "filename": "old.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+          "digest": "bdddcf35d68fc669018054610ba7c383f6ae98a42b7b5e430343420f442bbd68",
+          "filename": "new.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "9ec97a3a-9117-4a7e-8f8d-8e1d2095ae8f",
+          "digest": "69e03f395a42fb2d94e161404ae2152d56a9ea8207fbf1ee732fa98509976b6e",
+          "filename": "tests.csv",
+          "anchor": "CSV data rows from line 2"
+        }
+      ],
+      "snapshot": [
+        "8c0d5d53-7ddd-4d9a-ab82-bc84a083b405",
+        "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+        "9ec97a3a-9117-4a7e-8f8d-8e1d2095ae8f",
+        "c772cf9d-76a5-4be1-85bc-9be9f8445675",
+        "2adff9e7-4bfb-4aeb-9e58-fdfd27af0136",
+        "86b9a359-e319-41ee-8482-538a4d717701"
+      ],
+      "snapshot_version": 2,
+      "result": {
+        "backend": "symbolic",
+        "tests": [
+          {
+            "input": {
+              "m": "95",
+              "c": true,
+              "a": true
+            },
+            "old": true,
+            "new": true,
+            "expected": true,
+            "matches": true
+          },
+          {
+            "input": {
+              "m": "94",
+              "c": true,
+              "a": true
+            },
+            "old": false,
+            "new": false,
+            "expected": false,
+            "matches": true
+          }
+        ],
+        "checked": 11,
+        "limit": 8192,
+        "witness": {
+          "input": {
+            "m": "95",
+            "c": true,
+            "a": false
+          },
+          "old": true,
+          "new": false
+        },
+        "status": "verified_difference"
+      },
+      "adequacy": {
+        "candidate_count": 2,
+        "mutants": [
+          {
+            "witness": null,
+            "id": "M1",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "replace AND with OR",
+            "expression": [
+              "any",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M2",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "all",
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "m": "95",
+                "c": false,
+                "a": true
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M3",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": {
+              "input": {
+                "m": "95",
+                "c": true,
+                "a": false
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M4",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": null,
+            "id": "M5",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "invert comparison",
+            "expression": [
+              "all",
+              [
+                "lt",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M6",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "change inclusive boundary",
+            "expression": [
+              "all",
+              [
+                "gt",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M7",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "increase threshold by one unit",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "96"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M8",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "invert comparison",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "ne",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M9",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "invert Boolean condition",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                false
+              ],
+              [
+                "eq",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M10",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "invert comparison",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "ne",
+                "a",
+                true
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M11",
+            "revision": "207fe67d-dade-4c84-a7f2-2c4a60978e2f",
+            "operator": "invert Boolean condition",
+            "expression": [
+              "all",
+              [
+                "ge",
+                "m",
+                "95"
+              ],
+              [
+                "eq",
+                "c",
+                true
+              ],
+              [
+                "eq",
+                "a",
+                false
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          }
+        ],
+        "counts": {
+          "detected": 9,
+          "undetected": 2,
+          "equivalent": 0,
+          "unsupported": 0,
+          "unresolved": 0
+        },
+        "scope_truncated": false,
+        "score_denominator": 11,
+        "score_numerator": 9,
+        "score": 0.8181818181818182,
+        "selections": [
+          {
+            "input": {
+              "m": "95",
+              "c": false,
+              "a": true
+            },
+            "expected": false,
+            "kills": [
+              "M3"
+            ],
+            "source": "symbolic"
+          },
+          {
+            "input": {
+              "m": "95",
+              "c": true,
+              "a": false
+            },
+            "expected": false,
+            "kills": [
+              "M4"
+            ],
+            "source": "symbolic"
+          }
+        ]
+      },
+      "potential_impact": [],
+      "dependency_paths": [],
+      "change": {
+        "fields_modified": false,
+        "expression_modified": true,
+        "dependencies_added": [],
+        "dependencies_removed": []
+      },
+      "link_provenance": "Potential impact lists explicit dependencies. Paths also include confirmed inferences between current approved sources.",
+      "engine_version": "portable-2",
+      "id": "f9ad7e40-dc0c-4231-b8f6-1668022521b6",
+      "stale": false,
+      "review_history": [
+        {
+          "report": "f9ad7e40-dc0c-4231-b8f6-1668022521b6",
+          "decision": "accepted",
+          "actor": "synthetic automation",
+          "id": "625bb3f0-dd4f-42a1-8d93-78cf7345ce89"
+        }
+      ],
+      "review": "accepted"
+    },
+    "independently_checked": true,
+    "approval_context": "Synthetic test actions",
+    "assessment_seconds": 0.01852890005102381
+  },
+  {
+    "project": "6174ad5c-ef4f-4174-b363-7db347741f95",
+    "domain": {
+      "n": {
+        "type": "int",
+        "min": 0,
+        "max": 2000,
+        "unit": "credits"
+      },
+      "role": {
+        "type": "enum",
+        "values": [
+          "operator",
+          "supervisor",
+          "viewer"
+        ]
+      }
+    },
+    "report": {
+      "requirement": "VT-003",
+      "sources": [
+        {
+          "id": "b5067561-b732-4d7b-9a22-ffc10136c850",
+          "digest": "df509c5b3a92d1fe537cea4cacefa31f7b46fcfea50b042897e55c43f7528fd1",
+          "filename": "old.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+          "digest": "81df6324c05521e937e25bb0c69c7dd30db7637ec89089cddd8b3248de6ced4b",
+          "filename": "new.json",
+          "anchor": "/expression"
+        },
+        {
+          "id": "e59888fb-2114-4054-9c60-d91977f6ec16",
+          "digest": "428bb2bd7f065dbc2e81997ac6893c5e121f7cb7d52f1d42811ff93a58258c28",
+          "filename": "tests.csv",
+          "anchor": "CSV data rows from line 2"
+        }
+      ],
+      "snapshot": [
+        "b5067561-b732-4d7b-9a22-ffc10136c850",
+        "5ca4b564-924b-450c-a291-b42c0aa044f3",
+        "e59888fb-2114-4054-9c60-d91977f6ec16",
+        "1beeb582-c511-4bf2-ab88-4317946e8036",
+        "229534e9-0802-4ef6-bda6-8e373d8a7128",
+        "a4b3c7d7-c0a4-4a21-9571-fc6ffd0094c0"
+      ],
+      "snapshot_version": 2,
+      "result": {
+        "backend": "finite",
+        "tests": [
+          {
+            "input": {
+              "n": 400,
+              "role": "operator"
+            },
+            "old": true,
+            "new": true,
+            "expected": true,
+            "matches": true
+          },
+          {
+            "input": {
+              "n": 750,
+              "role": "supervisor"
+            },
+            "old": true,
+            "new": true,
+            "expected": true,
+            "matches": true
+          },
+          {
+            "input": {
+              "n": 1200,
+              "role": "supervisor"
+            },
+            "old": false,
+            "new": false,
+            "expected": false,
+            "matches": true
+          },
+          {
+            "input": {
+              "n": 100,
+              "role": "viewer"
+            },
+            "old": false,
+            "new": false,
+            "expected": false,
+            "matches": true
+          }
+        ],
+        "checked": 1504,
+        "limit": 8192,
+        "witness": {
+          "input": {
+            "n": 501,
+            "role": "operator"
+          },
+          "old": true,
+          "new": false
+        },
+        "status": "verified_difference"
+      },
+      "adequacy": {
+        "candidate_count": 4,
+        "mutants": [
+          {
+            "witness": null,
+            "id": "M1",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "replace AND with OR",
+            "expression": [
+              "any",
+              [
+                "any",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M2",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "n": 501,
+                "role": "operator"
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M3",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": null,
+            "id": "M4",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "invert comparison",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "ne",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M5",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "substitute enum member",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M6",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "substitute enum member",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "viewer"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M7",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "invert comparison",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "gt",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "n": 500,
+                "role": "operator"
+              },
+              "old": true,
+              "new": false
+            },
+            "id": "M8",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "change inclusive boundary",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "lt",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": {
+              "input": {
+                "n": 501,
+                "role": "operator"
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M9",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "increase threshold by one unit",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  501
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": null,
+            "id": "M10",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "replace AND with OR",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "any",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M11",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M12",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "drop mandatory condition",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M13",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "invert comparison",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "ne",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M14",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "substitute enum member",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M15",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "substitute enum member",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "viewer"
+                ],
+                [
+                  "le",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": null,
+            "id": "M16",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "invert comparison",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "gt",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "detected"
+          },
+          {
+            "witness": {
+              "input": {
+                "n": 1000,
+                "role": "supervisor"
+              },
+              "old": true,
+              "new": false
+            },
+            "id": "M17",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "change inclusive boundary",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "lt",
+                  "n",
+                  1000
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          },
+          {
+            "witness": {
+              "input": {
+                "n": 1001,
+                "role": "supervisor"
+              },
+              "old": false,
+              "new": true
+            },
+            "id": "M18",
+            "revision": "5ca4b564-924b-450c-a291-b42c0aa044f3",
+            "operator": "increase threshold by one unit",
+            "expression": [
+              "any",
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "operator"
+                ],
+                [
+                  "le",
+                  "n",
+                  500
+                ]
+              ],
+              [
+                "all",
+                [
+                  "eq",
+                  "role",
+                  "supervisor"
+                ],
+                [
+                  "le",
+                  "n",
+                  1001
+                ]
+              ]
+            ],
+            "applicability": "Single compatible typed site in the approved domain",
+            "status": "undetected"
+          }
+        ],
+        "counts": {
+          "detected": 13,
+          "undetected": 5,
+          "equivalent": 0,
+          "unsupported": 0,
+          "unresolved": 0
+        },
+        "scope_truncated": false,
+        "score_denominator": 18,
+        "score_numerator": 13,
+        "score": 0.7222222222222222,
+        "selections": [
+          {
+            "input": {
+              "n": 501,
+              "role": "operator"
+            },
+            "expected": false,
+            "kills": [
+              "M3",
+              "M9"
+            ],
+            "source": "finite"
+          },
+          {
+            "input": {
+              "n": 500,
+              "role": "operator"
+            },
+            "expected": true,
+            "kills": [
+              "M8"
+            ],
+            "source": "finite"
+          },
+          {
+            "input": {
+              "n": 1000,
+              "role": "supervisor"
+            },
+            "expected": true,
+            "kills": [
+              "M17"
+            ],
+            "source": "finite"
+          },
+          {
+            "input": {
+              "n": 1001,
+              "role": "supervisor"
+            },
+            "expected": false,
+            "kills": [
+              "M18"
+            ],
+            "source": "finite"
+          }
+        ]
+      },
+      "potential_impact": [],
+      "dependency_paths": [],
+      "change": {
+        "fields_modified": false,
+        "expression_modified": true,
+        "dependencies_added": [],
+        "dependencies_removed": []
+      },
+      "link_provenance": "Potential impact lists explicit dependencies. Paths also include confirmed inferences between current approved sources.",
+      "engine_version": "portable-2",
+      "id": "4aae3d6f-a93e-4372-889f-87d782d825fa",
+      "stale": false,
+      "review_history": [
+        {
+          "report": "4aae3d6f-a93e-4372-889f-87d782d825fa",
+          "decision": "accepted",
+          "actor": "synthetic automation",
+          "id": "5b34e62f-de23-4e73-9b91-0967781ebb5a"
+        }
+      ],
+      "review": "accepted"
+    },
+    "independently_checked": true,
+    "approval_context": "Synthetic test actions",
+    "assessment_seconds": 0.09560729999793693
+  }
+]

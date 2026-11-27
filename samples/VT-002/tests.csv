@@ -1,0 +1,3 @@
+input,expected
+"{""m"":""95"",""c"":true,""a"":true}",true
+"{""m"":""94"",""c"":true,""a"":true}",false

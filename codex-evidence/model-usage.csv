@@ -1,0 +1,3 @@
+session_id,stage,date,model,reasoning_effort,verification_source,commit_sha
+portable-09-12r1,Build-Test-Review-Document,2026-11-27,,,unverified,
+final-delivery,Ship-Automate,2026-11-27,,,unverified,
