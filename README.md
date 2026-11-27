@@ -32,7 +32,7 @@ Day 1 contains research, design boundaries and manual synthetic outcomes. The cu
 
 Suggested repository description: Git-inspired requirement change impact and mathematical test assurance using reviewer-approved models.
 
-The founder confirmed authority to publish and selected the MIT License. The public repository is [hetp30/ValidTrace](https://github.com/hetp30/ValidTrace). Repository creation succeeded, but the source push is still blocked on this Windows host by an Application Control policy preventing Git from loading `libcurl-4.dll`. The repository does not yet contain the project commit. Use an authorized Git-capable environment to push `main`, then verify public file access and CI before treating publication as complete.
+The founder confirmed authority to publish and selected the MIT License. The project source and documentation are published in the public [hetp30/ValidTrace repository](https://github.com/hetp30/ValidTrace). Git push is blocked on this Windows host by an Application Control policy preventing Git from loading `libcurl-4.dll`, so the files were uploaded through the authenticated GitHub API instead. The CI workflow is not yet included because this GitHub authorization lacks the required `workflow` permission; remote CI has not run. See the [publication evidence](codex-evidence/07-ship/publication-2026-11-27.md).
 
 [Run the portable change-review demonstration](docs/PORTABLE_DEMO.md)
 

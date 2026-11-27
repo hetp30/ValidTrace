@@ -18,7 +18,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--release",action="store_true")
     release=parser.parse_args().release
-    selected=[ROOT/x for x in ("AGENTS.md","README.md",".gitignore",".env.example",".github/workflows/ci.yml")]
+    selected=[ROOT/x for x in ("AGENTS.md","README.md","LICENSE",".gitignore",".env.example",".github/workflows/ci.yml")]
     for scope,suffixes in SCOPES.items():
         for p in (ROOT/scope).rglob("*"):
             parts=p.relative_to(ROOT/scope).parts
