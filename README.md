@@ -32,7 +32,7 @@ Day 1 contains research, design boundaries and manual synthetic outcomes. The cu
 
 Suggested repository description: Git-inspired requirement change impact and mathematical test assurance using reviewer-approved models.
 
-Before release, the founder confirms organizer rules, deadline, eligibility, IP, employment and outside-business terms, approves a license and approves public release. Check third-party terms and ensure the repository and full history contain only authorized material. Confirm the destination account and check for an existing owned repository before creating a remote. Once approved, Codex can verify authentication, configure the intended remote, publish verified commits and confirm access. Public demo and submission links remain pending. Licensing decision pending.
+The founder confirmed authority to publish and selected the MIT License. The public repository is [hetp30/ValidTrace](https://github.com/hetp30/ValidTrace). Repository creation succeeded, but the source push is still blocked on this Windows host by an Application Control policy preventing Git from loading `libcurl-4.dll`. The repository does not yet contain the project commit. Use an authorized Git-capable environment to push `main`, then verify public file access and CI before treating publication as complete.
 
 [Run the portable change-review demonstration](docs/PORTABLE_DEMO.md)
 

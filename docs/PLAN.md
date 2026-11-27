@@ -2,11 +2,11 @@
 
 ## Final delivery, 27 November 2026
 
-13 Ship verified locally, 14 Automate implemented and tested locally, 15 submission materials prepared. Final public submission blocked on genuine Git history, verified public links and founder decisions. [Delivery report](submission/FINAL_DELIVERY_REPORT.md). Earlier entries below are historical.
+13 Ship verified locally, 14 Automate implemented and tested locally, 15 submission materials prepared. Public GitHub repository created, but the local source push is blocked by Windows Application Control; remote source access and CI remain unverified. Founder authorized public publication and selected MIT. [Delivery report](submission/FINAL_DELIVERY_REPORT.md) · [Publication attempt evidence](../codex-evidence/07-ship/publication-2026-11-27.md). Earlier entries below are historical.
 
 ## Current decision, 27 November 2026
 
-09 portable workflow verified in Edge, 10 portable regressions and benchmark passed, 11 scoped mathematical and security review recorded, and 12 documentation and pilot materials delivered. Local synthetic demonstration GO. Submission NO-GO pending mandatory Git history and founder terms/publication decisions. Native feasibility remains blocked independently. [Verification evidence](../codex-evidence/04-test/release-run.md) · [Migration](MIGRATION_MANIFEST.md).
+09 portable workflow verified in Edge, 10 portable regressions and benchmark passed, 11 scoped mathematical and security review recorded, and 12 documentation and pilot materials delivered. Local synthetic demonstration GO. Submission NO-GO until the initial commit is pushed and remote access/CI are verified. Native feasibility remains blocked independently. [Verification evidence](../codex-evidence/04-test/release-run.md) · [Migration](MIGRATION_MANIFEST.md).
 
 ## Earlier checkpoints
 
